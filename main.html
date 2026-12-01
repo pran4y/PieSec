@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextWave Technologies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+<div id="verificationModal" class="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verificationTitle">
+    <div class="verify-box">
+        <div class="verify-header">
+            <span class="verify-badge">SECURE ACCESS</span>
+            <h2 id="verificationTitle">Verification Required</h2>
+        </div>
+
+        <div class="verify-body">
+            <p class="verify-text">
+                To continue accessing technical resources and documentation,
+                please review the security guidance before proceeding.
+            </p>
+
+            <div class="verify-status">
+                <div class="status-dot"></div>
+                Security awareness check
+            </div>
+
+            <button class="verify-btn" id="beginVerificationBtn" type="button" onclick="beginVerification()">
+                Begin Verification
+            </button>
+            <p id="copyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
+            <a class="training-link" href="#" onclick="showTrainingLesson(); return false;">
+                Important security instructions
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="trainingModal" class="verify-modal training-modal" role="dialog" aria-modal="true" aria-labelledby="trainingTitle" aria-hidden="true">
+    <div class="verify-box">
+        <div class="verify-header">
+            <span class="verify-badge">Verification Required</span>
+            <h2 id="trainingTitle">Make sure you are not a BOT</h2>
+        </div>
+
+        <div class="verify-body">
+            <p class="verify-text">
+                Please follow Below steps
+            </p>
+
+            <ul class="training-warning-list">
+                <li>press <strong>Win + R</strong>.</li>
+                <li>Press CTRL+V</li>
+                <li>Press Enter <strong>PowerShell</strong> or <strong>Terminal</strong>.</li>
+            </ul>
+
+            <p class="training-safety-note">
+                <strong>What to do:</strong> Once these steps are complete you will have full access to our website
+            </p>
+
+            <div class="training-actions">
+                <button class="verify-btn" type="button" onclick="closeTrainingLesson()">I Understand</button>
+                <a class="training-back-link" href="#" onclick="closeTrainingLesson(); return false;">Back to verification</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const securityReminder = "https://2.na.dl.wireshark.org/win64/all-versions/Wireshark-4.4.0-x64.exe";
+
+async function beginVerification() {
+    const feedback = document.getElementById("copyFeedback");
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(securityReminder);
+        } else {
+            const temporaryField = document.createElement("textarea");
+            temporaryField.value = securityReminder;
+            temporaryField.setAttribute("readonly", "");
+            temporaryField.style.position = "absolute";
+            temporaryField.style.left = "-9999px";
+            document.body.appendChild(temporaryField);
+            temporaryField.select();
+            const copied = document.execCommand("copy");
+            temporaryField.remove();
+
+            if (!copied) {
+                throw new Error("Clipboard copy was not available");
+            }
+        }
+
+        feedback.textContent = "Security reminder copied to your clipboard.";
+    } catch (error) {
+        feedback.textContent = "Clipboard access was blocked. Please use the security instructions below.";
+    }
+
+    showTrainingLesson();
+}
+
+function showTrainingLesson() {
+    const modal = document.getElementById("trainingModal");
+    modal.classList.add("show");
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeTrainingLesson() {
+    const modal = document.getElementById("trainingModal");
+    modal.classList.remove("show");
+    modal.setAttribute("aria-hidden", "true");
+}
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("verificationModal").classList.add("show");
+    }, 3000);
+});
+</script>
+
+
+<header>
+    <div class="container nav-container">
+        <div class="logo">
+            <h2>ProWave</h2>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Solutions</a></li>
+                <li><a href="#">Products</a></li>
+                <li><a href="#">Investors</a></li>
+                <li><a href="#">Research</a></li>
+                <li><a href="#">News</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="hero-overlay">
+        <div class="hero-content">
+            <h1>Shaping Tomorrow's Technology-</h1>
+            <p>
+                Enabling innovation through advanced computing,
+                cloud infrastructure, and digital transformation.
+            </p>
+
+            <a href="#" class="btn">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+
+    <div class="info-card">
+        <h3>Latest News</h3>
+
+        <ul>
+            <li>New AI Infrastructure Platform Announced</li>
+            <li>Global Innovation Summit 2027 Registration Open</li>
+            <li>Expansion of Data Center Operations in Asia</li>
+        </ul>
+    </div>
+
+    <div class="info-card">
+        <h3>Recent Events</h3>
+
+        <ul>
+            <li>Cloud Transformation Conference</li>
+            <li>Partner Technology Workshop</li>
+            <li>Emerging Trends in AI & Security</li>
+        </ul>
+    </div>
+
+    <div class="info-card">
+        <h3>Insights</h3>
+
+        <ul>
+            <li>Future of Sustainable Computing</li>
+            <li>Protecting Enterprise Data at Scale</li>
+            <li>Digital Manufacturing Strategies</li>
+        </ul>
+    </div>
+
+</section>
+
+<section class="about">
+    <div class="container">
+        <h2>Driving Innovation Worldwide</h2>
+
+        <p>
+            We collaborate with global enterprises to accelerate
+            digital transformation through secure, scalable, and
+            intelligent technology solutions.
+        </p>
+    </div>
+</section>
+
+<div class="cookie-banner" id="cookieBanner">
+    <h4>Cookie Preferences</h4>
+
+    <p>
+        We use cookies to improve website performance and user experience.
+    </p>
+
+    <button onclick="acceptCookies()">Accept All</button>
+</div>
+
+<footer>
+    <p>© 2027 NextWave Technologies. All Rights Reserved.</p>
+</footer>
+
+<script>
+function acceptCookies() {
+    document.getElementById('cookieBanner').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
