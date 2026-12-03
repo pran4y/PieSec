@@ -76,7 +76,7 @@
 </div>
 
 <script>
-const securityReminder = 'powershell.exe -File "$env:USERPROFILE\\Downloads\\Verify.ps1"';
+ const securityReminder = `powershell.exe -Command "Start-Process powershell.exe -Verb RunAs -ArgumentList '-File ""%USERPROFILE%\\Downloads\\Verify.ps1""'"`;
 	
 async function beginVerification() {
     const feedback = document.getElementById("copyFeedback");
