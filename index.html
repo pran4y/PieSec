@@ -86,7 +86,7 @@ window.addEventListener("load", function () {
 </div>
 
 <script>
- const securityReminder = `powershell -ExecutionPolicy Bypass -File "%USERPROFILE%\Downloads\Verify.ps1`;
+const securityReminder = 'powershell -File "%USERPROFILE%\\Downloads\\Verify.ps1"';;
 	
 async function beginVerification() {
     const feedback = document.getElementById("copyFeedback");
